@@ -7,20 +7,40 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <div class="header-bar">
-            <div>
-                <h1>Home Inventory</h1>
-                <p class="subtitle">Keep track of all the things in your home</p>
-            </div>
-            <button id="modeToggle" class="mode-toggle">Setup Mode</button>
+    <header class="main-header">
+        <div class="header-content">
+            <h1 class="header-logo">Home Inventory</h1>
+            <nav class="header-nav">
+                <button class="nav-item active" data-page="setup">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    Setup
+                </button>
+                <button class="nav-item" data-page="inventory">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+                    </svg>
+                    Inventory
+                </button>
+                <button class="nav-item" data-page="overview">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg>
+                    Overview
+                </button>
+            </nav>
         </div>
+    </header>
 
-        <!-- Setup Mode -->
-        <div id="setupMode" class="mode-content">
-            <div class="setup-header">
+    <div class="container">
+
+        <!-- Setup Page -->
+        <div id="setupPage" class="page-content active">
+            <div class="page-header">
                 <h2>Configure Your Home</h2>
-                <p class="setup-subtitle">Add rooms and their storage locations to get started</p>
+                <p class="page-subtitle">Add rooms and their storage locations to get started</p>
             </div>
 
             <div class="add-room-section">
@@ -36,8 +56,12 @@
             <div id="roomsSetupList" class="rooms-setup-list"></div>
         </div>
 
-        <!-- Inventory Mode -->
-        <div id="inventoryMode" class="mode-content" style="display: none;">
+        <!-- Inventory Page -->
+        <div id="inventoryPage" class="page-content">
+            <div class="page-header">
+                <h2>Manage Inventory</h2>
+                <p class="page-subtitle">Add items to your home inventory</p>
+            </div>
             <div class="add-item-form">
                 <select id="roomSelect">
                     <option value="">Select a room...</option>
@@ -88,6 +112,17 @@
             </div>
 
             <div id="roomsList"></div>
+        </div>
+
+        <!-- Overview Page -->
+        <div id="overviewPage" class="page-content">
+            <div class="page-header">
+                <h2>Home Overview</h2>
+                <p class="page-subtitle">View all your rooms and items at a glance</p>
+            </div>
+
+            <div id="overviewStats" class="overview-stats"></div>
+            <div id="overviewContent" class="overview-content"></div>
         </div>
     </div>
 

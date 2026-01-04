@@ -2,19 +2,22 @@
 let items = [];
 let houseConfig = {}; // { roomName: [location1, location2, ...] }
 let currentPhoto = null;
-let currentMode = 'setup'; // 'setup' or 'inventory'
+let currentPage = 'setup'; // 'setup', 'inventory', or 'overview'
 
 // Get DOM elements
-const modeToggle = document.getElementById('modeToggle');
-const setupMode = document.getElementById('setupMode');
-const inventoryMode = document.getElementById('inventoryMode');
+const navItems = document.querySelectorAll('.nav-item');
+const pages = {
+    setup: document.getElementById('setupPage'),
+    inventory: document.getElementById('inventoryPage'),
+    overview: document.getElementById('overviewPage')
+};
 
-// Setup mode elements
+// Setup page elements
 const newRoomInput = document.getElementById('newRoomInput');
 const addRoomButton = document.getElementById('addRoomButton');
 const roomsSetupList = document.getElementById('roomsSetupList');
 
-// Inventory mode elements
+// Inventory page elements
 const roomSelect = document.getElementById('roomSelect');
 const subLocationSelect = document.getElementById('subLocationSelect');
 const itemInput = document.getElementById('itemInput');
@@ -26,21 +29,46 @@ const photoLabel = document.getElementById('photoLabel');
 const addButton = document.getElementById('addButton');
 const roomsList = document.getElementById('roomsList');
 
-// Mode toggle functionality
-modeToggle.addEventListener('click', () => {
-    if (currentMode === 'setup') {
-        currentMode = 'inventory';
-        setupMode.style.display = 'none';
-        inventoryMode.style.display = 'block';
-        modeToggle.textContent = 'Setup Mode';
-        updateRoomDropdown();
-    } else {
-        currentMode = 'setup';
-        setupMode.style.display = 'block';
-        inventoryMode.style.display = 'none';
-        modeToggle.textContent = 'Inventory Mode';
-    }
+// Overview page elements
+const overviewStats = document.getElementById('overviewStats');
+const overviewContent = document.getElementById('overviewContent');
+
+// Navigation functionality
+navItems.forEach(navItem => {
+    navItem.addEventListener('click', () => {
+        const targetPage = navItem.dataset.page;
+        switchPage(targetPage);
+    });
 });
+
+function switchPage(pageName) {
+    currentPage = pageName;
+    
+    // Update navigation active state
+    navItems.forEach(item => {
+        if (item.dataset.page === pageName) {
+            item.classList.add('active');
+        } else {
+            item.classList.remove('active');
+        }
+    });
+    
+    // Update page visibility
+    Object.keys(pages).forEach(key => {
+        if (key === pageName) {
+            pages[key].classList.add('active');
+        } else {
+            pages[key].classList.remove('active');
+        }
+    });
+    
+    // Render content for the current page
+    if (pageName === 'overview') {
+        renderOverview();
+    } else if (pageName === 'inventory') {
+        updateRoomDropdown();
+    }
+}
 
 // Add room functionality
 addRoomButton.addEventListener('click', addRoom);
@@ -414,6 +442,73 @@ function loadFromLocalStorage() {
     if (savedItems) {
         items = JSON.parse(savedItems);
     }
+}
+
+// Render overview page
+function renderOverview() {
+    const totalRooms = Object.keys(houseConfig).length;
+    const totalItems = items.length;
+    const totalQuantity = items.reduce((sum, item) => sum + item.quantity, 0);
+    
+    // Render stats
+    overviewStats.innerHTML = `
+        <div class="stat-card">
+            <h3>Total Rooms</h3>
+            <p class="stat-value">${totalRooms}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Total Items</h3>
+            <p class="stat-value">${totalItems}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Total Quantity</h3>
+            <p class="stat-value">${totalQuantity}</p>
+        </div>
+    `;
+    
+    // Group items by room
+    const itemsByRoom = {};
+    items.forEach(item => {
+        if (!itemsByRoom[item.room]) {
+            itemsByRoom[item.room] = [];
+        }
+        itemsByRoom[item.room].push(item);
+    });
+    
+    // Render room overview
+    const rooms = Object.keys(houseConfig);
+    
+    if (rooms.length === 0) {
+        overviewContent.innerHTML = `
+            <div class="empty-state">
+                <p>No rooms configured yet. Go to Setup to add rooms!</p>
+            </div>
+        `;
+        return;
+    }
+    
+    overviewContent.innerHTML = rooms.map(roomName => {
+        const roomItems = itemsByRoom[roomName] || [];
+        const itemCount = roomItems.length;
+        const locations = houseConfig[roomName];
+        
+        return `
+            <div class="overview-room-card">
+                <div class="overview-room-header">
+                    <h3 class="overview-room-title">${escapeHtml(roomName)}</h3>
+                    <span class="overview-room-count">${itemCount} ${itemCount === 1 ? 'item' : 'items'}</span>
+                </div>
+                <div style="color: #666; font-size: 14px;">
+                    <strong>Locations:</strong> ${locations.length === 0 ? 'None configured' : locations.map(loc => escapeHtml(loc)).join(', ')}
+                </div>
+                ${roomItems.length > 0 ? `
+                    <div style="margin-top: 12px; color: #666; font-size: 14px;">
+                        <strong>Items:</strong> ${roomItems.map(item => `${escapeHtml(item.name)}${item.quantity > 1 ? ` (×${item.quantity})` : ''}`).join(', ')}
+                    </div>
+                ` : ''}
+            </div>
+        `;
+    }).join('');
 }
 
 // Initialize app

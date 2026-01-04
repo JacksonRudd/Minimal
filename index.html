@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Inventory</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🏠 Home Inventory</h1>
+        <p class="subtitle">Keep track of all the things in your home</p>
+
+        <div class="add-item-form">
+            <input 
+                type="text" 
+                id="itemInput" 
+                placeholder="Item name..." 
+                autocomplete="off"
+            >
+            <textarea 
+                id="descriptionInput" 
+                placeholder="Description (optional)..." 
+                autocomplete="off"
+            ></textarea>
+            <div class="photo-upload-container">
+                <label for="photoInput" class="photo-upload-label">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <span id="photoLabel">Choose Photo (optional)</span>
+                </label>
+                <input 
+                    type="file" 
+                    id="photoInput" 
+                    accept="image/*"
+                    style="display: none;"
+                >
+            </div>
+            <div id="photoPreview" class="photo-preview"></div>
+            <div class="form-row">
+                <button id="addButton">Add Item</button>
+            </div>
+        </div>
+
+        <div class="items-header">
+            <h2>Your Items</h2>
+            <span class="item-count" id="itemCount">0 items</span>
+        </div>
+
+        <ul id="itemsList">
+            <div class="empty-state">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+                </svg>
+                <p>No items yet. Add your first item above!</p>
+            </div>
+        </ul>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
